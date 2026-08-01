@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Moonlit — a private surprise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Dancing+Script:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="moonglow"></div>
+
+<!-- ============ BUILDER ============ -->
+<main id="builder" class="screen">
+
+  <header class="brand">
+    <div class="brand-mark">☾</div>
+    <div class="brand-text">
+      <span class="brand-name">Moonlit</span>
+      <span class="brand-tag">a private surprise, built by you</span>
+    </div>
+  </header>
+
+  <div class="progress" id="progress">
+    <div class="step-dot active" data-step="1">1</div>
+    <div class="step-line"></div>
+    <div class="step-dot" data-step="2">2</div>
+    <div class="step-line"></div>
+    <div class="step-dot" data-step="3">3</div>
+  </div>
+
+  <!-- STEP 1 -->
+  <section class="panel step" data-step="1">
+    <h1 class="eyebrow">Step One</h1>
+    <h2 class="panel-title">Choose the moment</h2>
+    <p class="panel-sub">Five butterflies. Five secret messages. One question, waiting at the end.</p>
+
+    <div class="template-card">
+      <div class="template-top">
+        <span class="template-icon">🦋</span>
+        <span class="tag">the only one, and it's a good one</span>
+      </div>
+      <h3 class="template-name">Butterfly Serenade</h3>
+      <p class="template-desc">They chase five fireflies-turned-butterflies across a night sky. Each catch unlocks a line you wrote. The fifth catch opens the real question.</p>
+    </div>
+
+    <div class="actions">
+      <span></span>
+      <button class="btn btn-primary" id="toStep2">Continue<span class="arrow">→</span></button>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="panel step hidden" data-step="2">
+    <h1 class="eyebrow">Step Two</h1>
+    <h2 class="panel-title">Names &amp; the occasion</h2>
+    <p class="panel-sub">This is what makes it theirs, not a template.</p>
+
+    <label class="field-label">What is this for</label>
+    <div class="chip-grid" id="occasionGrid">
+      <button class="chip" data-value="Happy Birthday 🎂">Happy Birthday 🎂</button>
+      <button class="chip" data-value="Love Proposal 💖">Love Proposal 💖</button>
+      <button class="chip" data-value="Anniversary 💑">Anniversary 💑</button>
+      <button class="chip" data-value="Valentine's Day 🌹">Valentine's Day 🌹</button>
+      <button class="chip" data-value="Just Because ✨">Just Because ✨</button>
+    </div>
+
+    <label class="field-label" for="partnerName">Their name</label>
+    <input class="field" id="partnerName" placeholder="Their beautiful name…" />
+
+    <label class="field-label" for="senderName">Your name</label>
+    <input class="field" id="senderName" placeholder="Your name…" />
+
+    <label class="field-label" for="question">The question they'll be asked</label>
+    <input class="field" id="question" placeholder="Do you love me? 💖" />
+
+    <label class="field-label" for="climax">The line after they say yes</label>
+    <input class="field" id="climax" placeholder="So… can we go out tonight? 🌙" />
+
+    <div class="actions">
+      <button class="btn btn-ghost" data-back="1">Back</button>
+      <button class="btn btn-primary" id="toStep3">Continue<span class="arrow">→</span></button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="panel step hidden" data-step="3">
+    <h1 class="eyebrow">Step Three</h1>
+    <h2 class="panel-title">Write the five secrets</h2>
+    <p class="panel-sub">Each one unlocks when they catch a butterfly. Keep them short — this isn't a letter, it's a whisper.</p>
+
+    <div class="message-list" id="messageList"></div>
+
+    <label class="field-label">Final celebration message <span class="req">— shown after they say yes</span></label>
+    <textarea class="field textarea" id="finalMessage" rows="2">I love you. More than any butterfly could carry.</textarea>
+
+    <div class="actions">
+      <button class="btn btn-ghost" data-back="2">Back</button>
+      <button class="btn btn-primary" id="generateBtn">Create the link<span class="arrow">♡</span></button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="panel step hidden" data-step="result">
+    <h1 class="eyebrow">Ready</h1>
+    <h2 class="panel-title">Your surprise is real</h2>
+    <p class="panel-sub">Copy this link and send it. It only makes sense to the person it's for.</p>
+    <div class="link-box">
+      <input class="field link-field" id="linkOutput" readonly />
+      <button class="btn btn-primary btn-small" id="copyBtn">Copy</button>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost" data-back="3">Edit</button>
+      <button class="btn btn-primary" id="previewBtn">Preview it<span class="arrow">→</span></button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ PLAY EXPERIENCE ============ -->
+<main id="play" class="screen hidden">
+
+  <!-- Intro -->
+  <section class="intro-screen" id="introScreen">
+    <div class="locket">
+      <div class="locket-moon">☾</div>
+      <p class="locket-eyebrow">a personal space</p>
+      <h2 class="locket-title">The internet has millions of pages.</h2>
+      <p class="locket-script">but this one exists only for <span id="introName">you</span>.</p>
+      <button class="btn btn-primary" id="enterBtn">Continue<span class="arrow">→</span></button>
+    </div>
+  </section>
+
+  <!-- Garden / catching game -->
+  <section class="garden hidden" id="gardenScreen">
+    <div class="garden-header">
+      <p class="garden-hint" id="garden-hint">Tap each butterfly to catch it</p>
+      <div class="jar-count"><span id="caughtCount">0</span> / 5 caught</div>
+    </div>
+    <div class="garden-field" id="gardenField"></div>
+  </section>
+
+  <!-- Message reveal card -->
+  <div class="overlay hidden" id="messageOverlay">
+    <div class="locket message-card">
+      <div class="locket-moon small">🦋</div>
+      <p class="locket-eyebrow" id="messageIndexLabel">Secret 1 of 5</p>
+      <p class="message-text" id="messageText"></p>
+      <button class="btn btn-primary" id="closeMessage">Continue<span class="arrow">→</span></button>
+    </div>
+  </div>
+
+  <!-- Proposal -->
+  <section class="proposal hidden" id="proposalScreen">
+    <div class="locket">
+      <div class="locket-moon">🦋</div>
+      <p class="locket-eyebrow" id="proposalFrom">a question, from someone</p>
+      <h2 class="locket-title" id="proposalQuestion">Do you love me?</h2>
+      <div class="yesno">
+        <button class="btn btn-primary" id="yesBtn">Yes</button>
+        <button class="btn btn-outline" id="noBtn">No</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Celebration -->
+  <section class="celebration hidden" id="celebrationScreen">
+    <div class="confetti" id="confetti"></div>
+    <div class="locket">
+      <div class="locket-moon">✨</div>
+      <p class="locket-eyebrow" id="celebrationEyebrow">they said yes</p>
+      <h2 class="locket-title" id="celebrationMessage">I love you.</h2>
+      <p class="locket-script" id="celebrationClimax"></p>
+    </div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
